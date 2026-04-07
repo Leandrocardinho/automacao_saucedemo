@@ -19,4 +19,11 @@ public class CheckOverview extends CommonPage  {
     public void clicarBotaoFinish(){
     btnFinish.click();
     }
+
+    @FindBy(className = "inventory_item_price")
+    private WebElement precoFinal;
+
+    public String obterPrecoFinal() {
+        return precoFinal.getText();
+    }
 }

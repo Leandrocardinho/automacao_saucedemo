@@ -2,16 +2,12 @@ package steps;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-
-
 import org.openqa.selenium.WebDriver;
-
-
 import io.cucumber.java.pt.Dado;
+import io.cucumber.java.pt.E;
 import io.cucumber.java.pt.Quando;
 
 import io.cucumber.java.pt.Entao;
-import io.cucumber.java.pt.Então;
 import pages.Base;
 import pages.CardPage;
 import pages.CheckOverview;
@@ -53,7 +49,18 @@ public class CompraTest {
         // Agora sim ele checa se "chegou" na página de produtos
         assertEquals("https://www.saucedemo.com/inventory.html", driver.getCurrentUrl());
             }
-
+//################novoooooooooooooooooooooo
+    @E("verifico que o preço do produto {string} é {string}")
+        public void verifico_que_o_preço_do_produto_é_preco(String produto, String preco) {
+            // 1. Instanciando a página
+            ProdutosPage produtosPage = new ProdutosPage(driver);
+            
+            // 2. Pega o preço real que está na tela agora
+            String precoNaTela = produtosPage.obterPrecoPeloNome(produto);
+            
+            // 3. Compara            
+            assertEquals(preco, precoNaTela, "O preço do produto " + produto + " está incorreto!");
+}                      
    @Quando("adiciono o produto {string} ao carrinho")
     public void adiciono_o_produto_ao_carrinho(String produto) {
         ProdutosPage produtosPage = new ProdutosPage(driver);
@@ -75,7 +82,20 @@ public class CompraTest {
             // 3. Compara se o nome da mochila (ou outro produto) é o mesmo que veio da Feature
             assertEquals(produto, produtoNaTela);
 
-        }      
+        }   
+        
+        @E("verifico que o preço exibido no carrinho é {string} para o produto {string}")
+        public void verifico_que_o_preço_exibido_no_carrinho_é_preco_para_o_produto(String precoEsperado, String nomeProduto) {
+
+            // 1. Instancia a sua CardPage 
+            CardPage cardPage = new CardPage(driver);
+            
+            // 2. Chama o método 
+            String precoNaTela = cardPage.obterPrecoProdutoNoCarrinho(nomeProduto);
+            
+            // 3. Valida se o preço da tela é igual ao preço que veio da Feature
+            assertEquals(precoEsperado, precoNaTela);
+        }
 
      @Quando("clico no botão de checkout")
         public void clico_no_botão_de_checkout() {
@@ -115,6 +135,12 @@ public class CompraTest {
     public void visualizo_a_página_checkout_overview() {
         assertEquals("https://www.saucedemo.com/checkout-step-two.html", driver.getCurrentUrl());
     }
+
+        @Entao("verifico que o preço final antes de fechar é {string}")
+        public void verifico_que_o_preço_final_antes_de_fechar_é(String precoEsperado) {
+            CheckOverview checkOverview = new CheckOverview(driver);
+            assertEquals(precoEsperado, checkOverview.obterPrecoFinal());
+        }
 
     @Entao("verifico Payment Information {string}")
     public void verifico_payment_information(String pagamentoEsperado) {

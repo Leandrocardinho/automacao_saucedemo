@@ -29,4 +29,9 @@ public class CardPage extends CommonPage{
         btnCheckout.click();
     }
     
+    public String obterPrecoProdutoNoCarrinho(String nomeProduto) {
+    // O XPath aqui sobe para 'cart_item' porque é o container do carrinho
+    String xpathPrecoCart = "//div[text()='" + nomeProduto + "']/ancestor::div[@class='cart_item']//div[@class='inventory_item_price']";
+    return driver.findElement(By.xpath(xpathPrecoCart)).getText();
+    }
 }

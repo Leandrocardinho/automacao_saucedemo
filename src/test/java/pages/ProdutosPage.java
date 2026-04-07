@@ -13,14 +13,16 @@ public class ProdutosPage extends CommonPage {
         PageFactory.initElements(driver, this); 
 
     }
-
+    
+    //Mapeando Elmentos 
     @FindBy(id = "add-to-cart-sauce-labs-backpack")
     private WebElement btnAddtoCard;
 
     @FindBy(className = "shopping_cart_link")
     private WebElement iconeCarrinho;
 
-    
+   // No seu ProdutosPage.java
+
     public By bylocal(String nomeProduto) {
         return By.xpath("//div[text()='" + nomeProduto + "']/ancestor::div[@class='inventory_item_description']//button"); 
     }
@@ -34,4 +36,11 @@ public class ProdutosPage extends CommonPage {
     public void clicarIconeCarrinho() {
         iconeCarrinho.click();
     }
+
+    public String obterPrecoPeloNome(String nomeProduto) {
+    // Monta o caminho: Nome do Produto -> Dinamico 
+    String xpathPreco = "//div[text()='" + nomeProduto + "']/ancestor::div[@class='inventory_item_description']//div[@class='inventory_item_price']";
+    return driver.findElement(By.xpath(xpathPreco)).getText();
+    }
+
 }

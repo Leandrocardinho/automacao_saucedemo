@@ -1,2 +1,5 @@
 comando para executar via terminal
     mvn clean test -Dtest=steps.RunnerTest
+
+Rodar o Allure
+allure serve allure-results

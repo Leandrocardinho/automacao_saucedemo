@@ -17,7 +17,7 @@ public class Checkout_complete extends CommonPage{
 
 
     public String obterMensagemAgradecimento(){
-        return mensagemAgradecimento.getText(); //Pega a msgSucesso dentro do css
+        return mensagemAgradecimento.getText(); //Pega dentro do css
 
     }   
 }
