@@ -1,60 +1,62 @@
-***🛒 Automação de Testes - SauceDemo (Web)***
+# 🛒 Automação de Testes - SauceDemo (Web)
 
-Este projeto apresenta uma solução de automação de testes para o e-commerce SauceDemo, focando no fluxo completo de compra de produtos. O framework foi desenvolvido utilizando as melhores práticas de mercado, como Page Objects, BDD e Relatórios com Evidências (Screenshots).
+Este projeto apresenta uma solução de automação de testes para o e-commerce **SauceDemo**, focando no fluxo completo de compra de produtos. O framework foi desenvolvido utilizando as melhores práticas de mercado, como **Page Objects**, **BDD** e **Relatórios com Evidências (Screenshots)**.
 
-***🚀 Tecnologias Utilizadas***
-O projeto foi construído com as seguintes ferramentas:
+---
 
-Linguagem: Java 15
+### 🚀 Tecnologias Utilizadas
 
-Gerenciador de Dependências: Maven
+* **Linguagem:** Java 17
+* **Gerenciador de Dependências:** Maven
+* **Framework de Teste:** JUnit 5
+* **Automação Web:** Selenium WebDriver
+* **BDD (Behavior Driven Development):** Cucumber
+* **Gerenciamento de Driver:** WebDriverManager
+* **Injeção de Dependência:** PicoContainer
+* **Relatórios:** Allure Report
 
-Framework de Teste: JUnit 5
+---
 
-Automação Web: Selenium WebDriver (v4.25.0)
+### 🏗️ Arquitetura do Projeto
 
-BDD (Behavior Driven Development): Cucumber (v7.20.1)
+A estrutura segue o padrão **Page Object Model (POM)** para garantir fácil manutenção e reuso de código:
 
-Gerenciamento de Driver: WebDriverManager
-
-Injeção de Dependência: PicoContainer (compartilhamento de instância do driver)
-
-Relatórios: Allure Report (com captura automática de screenshots em caso de falha)
-
-🏗️ Arquitetura do Projeto
-A estrutura segue o padrão Page Object Model (POM) para garantir fácil manutenção e reuso de código:
-
-Plaintext
+```plaintext
 src/test/java
-├── pages       # Mapeamento de elementos e ações das páginas
-├── steps       # Implementação dos passos do Cucumber e Hooks
-├── runners     # Classe de execução (JUnit Platform Suite)
+├── pages       # Mapeamento de elementos e ações das páginas (Encapsulamento)
+├── steps       # Implementação dos passos do Cucumber e Hooks (Lógica de Teste)
+├── runners     # Classe de execução centralizada (JUnit Platform Suite)
 src/test/resources
-└── features    # Arquivos .feature escritos em Gherkin (Português)
-🛠️ Configurações Especiais
-Modo Convidado: O navegador Chrome é iniciado com --guest para evitar pop-ups de salvamento de senha que podem travar a automação.
+└── features    # Arquivos .feature com cenários de negócio em Gherkin
+```
 
-Evidências Automáticas: O arquivo Hooks.java está configurado para capturar e anexar um screenshot ao relatório Allure sempre que um cenário falhar.
+**📊 Relatórios com Allure Report**
 
-🏃 Como Executar os Testes
-Pré-requisitos:
+O projeto utiliza o Allure Report para a geração de relatórios de execução detalhados. Com ele, é possível visualizar:
 
-Java JDK 15 ou superior.
+Gráficos de Pass/Fail, Visão geral da saúde do projeto.
 
-Maven instalado e configurado no PATH.
+Passos do BDD: Detalhamento de cada Given/When/Then executado.
 
-Allure Commandline instalado (para visualizar o relatório).
+Captura de Tela (Screenshots): Em caso de falha, o framework captura automaticamente um print da tela e anexa ao relatório na seção Execution, facilitando a triagem de bugs.
 
-Clonar o repositório:
-
-Bash
-git clone https://github.com/Leandrocardinho/automacao_saucedemo.git
-cd automacao_saucedemo
-Executar os testes via terminal:
-
-Bash
-mvn clean test
-Gerar e abrir o relatório de evidências:
-
+Para gerar e visualizar o relatório, utilize o comando:
+```
 Bash
 allure serve allure-results
+
+```
+🏃 Como Clonar e Executar
+
+1. Clonar o Repositório
+
+```
+Bash
+git clone [https://github.com/Leandrocardinho/automacao_saucedemo.git](https://github.com/Leandrocardinho/automacao_saucedemo.git)
+cd automacao_saucedemo
+```
+3. Executar os Testes
+```
+Bash
+mvn clean test -Dtest=steps.RunnerTest
+
